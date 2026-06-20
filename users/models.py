@@ -17,12 +17,4 @@ class User(AbstractUser):
 
     def __str__(self):
         return f"{self.get_full_name()} ({self.email})"
-
-from django.db.models.signals import post_save
-from django.dispatch import receiver
-from medical.models import MedicalProfile
-
-@receiver(post_save, sender=User)
-def create_medical_profile(sender, instance, created, **kwargs):
-    if created:
-        MedicalProfile.objects.create(user=instance)
+
